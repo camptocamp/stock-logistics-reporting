@@ -4,22 +4,20 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl)
 
 from odoo import models
-from odoo.fields import Domain
 
 
 class StockForecastedProductProduct(models.AbstractModel):
     _inherit = "stock.forecasted_product_product"
 
-    def _get_quant_domain(self, location_ids, products):
+    def _get_report_lines(self, *args, **kwargs):
         # OVERRIDE: leave out the excluded locations and their sub-locations.
         # The report counts the goods of every location under the warehouse
         # view location: those outside the stock location count as stock in
         # transit, which covers the waiting deliveries.
-        domain = super()._get_quant_domain(location_ids, products)
-        excluded = self.env["stock.location"].search(
-            [("exclude_from_forecast_report", "=", True)]
+        # On 18.0 the core report has no hook for the quant domain: the
+        # quants are filtered by `stock.quant._read_group` (see stock_quant.py)
+        # while the lines are computed.
+        this = self.with_context(forecast_report_exclude_location=True)
+        return super(StockForecastedProductProduct, this)._get_report_lines(
+            *args, **kwargs
         )
-        if not excluded:
-            return domain
-        excluded = self.env["stock.location"].search([("id", "child_of", excluded.ids)])
-        return Domain(domain) & Domain("location_id", "not in", excluded.ids)

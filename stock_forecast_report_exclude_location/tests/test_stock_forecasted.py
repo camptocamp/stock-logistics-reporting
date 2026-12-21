@@ -40,6 +40,7 @@ class TestStockForecastedExcludeLocation(TransactionCase):
                 "move_ids": [
                     Command.create(
                         {
+                            "name": self.product.name,
                             "product_id": self.product.id,
                             "product_uom_qty": qty,
                             "location_id": self.warehouse.lot_stock_id.id,

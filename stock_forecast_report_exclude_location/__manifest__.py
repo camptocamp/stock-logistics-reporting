@@ -5,7 +5,7 @@
 {
     "name": "Stock Forecast Report Exclude Location",
     "summary": "Leave locations out of the forecasted report",
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Inventory",
     "author": "Camptocamp, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/stock-logistics-reporting",
