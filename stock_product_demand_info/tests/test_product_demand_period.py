@@ -47,6 +47,22 @@ class TestProductDemandPeriod(StockProductDemandInfoCommon):
                 }
             )
 
+    @freeze_time("2026-12-31 23:30:00")
+    def test_validation_today_in_user_timezone(self):
+        """A date expression starts at midnight in the user's timezone.
+
+        At 23:30 UTC on December 31st, it is already January 1st in Brussels:
+        the year to date, from January 1st to now, is a valid period and
+        creating it does not raise.
+        """
+        self.env["product.demand.period"].with_context(tz="Europe/Brussels").create(
+            {
+                "name": "Year to date",
+                "start_expression": "today =1d =1m",
+                "end_expression": "now",
+            }
+        )
+
     def test_demand_product_no_warehouse(self):
         """Product demand_period_info aggregates outgoing moves when no warehouse."""
         self.period_7d.active = True
